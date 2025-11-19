@@ -26,11 +26,5 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        val btnStartLab = findViewById<Button>(R.id.btn_start_lab)
-        btnStartLab.setOnClickListener {
-            val intent = Intent(this, ActivityA::class.java)
-            startActivity(intent)
-        }
     }
 }
