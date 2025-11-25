@@ -13,8 +13,6 @@ class ActivityC : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_c)
-        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-
         buttonBackToA = findViewById(R.id.button_back_to_a)
 
         buttonBackToA.setOnClickListener {

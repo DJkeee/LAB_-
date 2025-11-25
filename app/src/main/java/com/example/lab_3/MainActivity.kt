@@ -27,10 +27,5 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val btnStartLab = findViewById<Button>(R.id.btn_start_lab)
-        btnStartLab.setOnClickListener {
-            val intent = Intent(this, ActivityA::class.java)
-            startActivity(intent)
-        }
     }
 }

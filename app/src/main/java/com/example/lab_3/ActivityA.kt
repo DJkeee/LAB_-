@@ -30,11 +30,6 @@ class ActivityA : AppCompatActivity() {
 
         initViews()
 
-        // Восстановление состояния
-        if (savedInstanceState != null) {
-            etColor.setText(savedInstanceState.getString("STATE_COLOR"))
-        }
-
         btnGenerate.setOnClickListener {
             val newColor = ColorHelper.generateRandHexCode()
             etColor.setText(newColor.colorCode)
@@ -42,13 +37,14 @@ class ActivityA : AppCompatActivity() {
 
         btnOpenB.setOnClickListener {
             val colorText = etColor.text.toString()
-            //3 доп на валидацию ввода
+            //ВАЛИДАЦИЯ ВВОДА
             if (ColorHelper.isValidHexColor(colorText)) {
                 val intent = Intent(this, ActivityB::class.java)
                 intent.putExtra("HEX_COLOR", colorText)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
             } else {
-                Toast.makeText(this, "Некорректный формат! Используйте #RRGGBB", Toast.LENGTH_SHORT)
+                Toast.makeText(this, "Некорректный формат бро! Используй #RRGGBB", Toast.LENGTH_SHORT)
                     .show()
             }
         }
@@ -61,9 +57,4 @@ class ActivityA : AppCompatActivity() {
         etColor = findViewById(R.id.et_color_input)
     }
 
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putString("STATE_COLOR", etColor.text.toString())
-    }
 }
